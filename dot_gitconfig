@@ -1,0 +1,17 @@
+[user]
+	email = ian@norune.com
+	name = Ian Juarez
+	signingkey = /home/fie/.ssh/id_ed25519_sk_github
+[gpg]
+	format = ssh
+[commit]
+	gpgsign = true
+[tag]
+	gpgsign = true
+[core]
+	pager = delta
+[interactive]
+	diffFilter = delta --color-only
+[delta]
+	side-by-side = true
+	navigate = true
