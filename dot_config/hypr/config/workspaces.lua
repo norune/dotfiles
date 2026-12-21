@@ -1,14 +1,19 @@
 -- Workspace rules wiki https://wiki.hypr.land/Configuring/Basics/Workspace-Rules/
--- Add your workspace rules here. Increment the workspace number as you go. Do not have duplicate workspaces.
 hl.workspace_rule({ workspace = "name:gaming", monitor = MONITOR1 })
-hl.workspace_rule({ workspace = "1", monitor = MONITOR1, default = true, persistent = true })
-hl.workspace_rule({ workspace = "2", monitor = MONITOR1, persistent = true })
-hl.workspace_rule({ workspace = "3", monitor = MONITOR1, persistent = true })
-hl.workspace_rule({ workspace = "4", monitor = MONITOR1, persistent = true })
-hl.workspace_rule({ workspace = "5", monitor = MONITOR2, default = true, persistent = true })
-hl.workspace_rule({ workspace = "6", monitor = MONITOR2, persistent = true })
-hl.workspace_rule({ workspace = "7", monitor = MONITOR2, default = true, persistent = true })
-hl.workspace_rule({ workspace = "8", monitor = MONITOR2, default = true, persistent = true })
+
+local monitors = { MONITOR1, MONITOR2 }
+local workspacesPerMonitor = 5
+
+for m, monitor in ipairs(monitors) do
+    for i = 1, workspacesPerMonitor do
+        hl.workspace_rule({
+            workspace  = tostring((m - 1) * workspacesPerMonitor + i),
+            monitor    = monitor,
+            default    = i == 1,
+            persistent = true,
+        })
+    end
+end
 
 -- For other layouts such as scrolling, see example below
 -- hl.workspace_rule({ workspace = "1", monitor = MONITOR1, default = true, persistent = true, layout = "scrolling" })
