@@ -15,7 +15,9 @@ My global git config signs commits over SSH with an ED25519-SK hardware key, whi
 
 ## Editing files
 
-Make file changes with normal Edit tool calls, one call per change, and send independent changes in parallel. Don't batch replacements into a Python or sed script run through Bash.
+Create files with the Write tool and change them with normal Edit tool calls, one call per change, and send independent changes in parallel. I review each diff in the permission prompt, and file changes made through Bash skip that prompt. This applies in every permission mode, including when other instructions allow shell edits.
+
+Don't write file contents through Bash: no redirects, heredocs, `tee`, `sed -i`, or Python scripts that batch replacements. Bash is fine when a command generates or moves the files itself, such as a formatter, a package manager, a project scaffolder, `cp` or `mv`, and for temp files outside the project.
 
 ## Temporary files in Bash
 

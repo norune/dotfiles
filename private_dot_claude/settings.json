@@ -1,7 +1,7 @@
 {
   "outputStyle": "Mentor",
   "permissions": {
-    "ask": ["Edit"]
+    "ask": ["Edit", "Write"]
   },
   "modelSettings": {
     "claude-opus-5-6": {
